@@ -1,6 +1,8 @@
 package com.insidestrange.studio
 
 import android.os.Bundle
+import android.content.Intent
+import android.net.Uri
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
@@ -67,7 +69,8 @@ private fun InsideStrangeApp() {
                         Triple("Research", Icons.Filled.Search, "Research"),
                         Triple("Create", Icons.Filled.AutoAwesome, "Create"),
                         Triple("Studio", Icons.Filled.Movie, "Studio"),
-                        Triple("Chat", Icons.Filled.Chat, "Chat")
+                        Triple("Chat", Icons.Filled.Chat, "Chat"),
+                        Triple("Connect", Icons.Filled.Cloud, "Connections")
                     )
                     tabs.forEach { (label, icon, route) ->
                         NavigationBarItem(
@@ -117,6 +120,7 @@ private fun InsideStrangeApp() {
                         onNavigate = { page = it }
                     )
                     "Chat" -> ChatPage(messages, { messages = it }, chatInput, { chatInput = it })
+                    "Connections" -> ConnectionsPage()
                 }
             }
         }
@@ -166,6 +170,7 @@ private fun HomePage(topic: String, onTopic: (String) -> Unit, onNavigate: (Stri
                 FeatureRow(Icons.Filled.Description, "Script Writer", "Unique documentary narration", "Create", onNavigate)
                 FeatureRow(Icons.Filled.Movie, "AI Animation & Footage", "Real footage + custom 3D scenes", "Studio", onNavigate)
                 FeatureRow(Icons.Filled.Chat, "Studio Chatbot", "Ask for help with your production", "Chat", onNavigate)
+                FeatureRow(Icons.Filled.Cloud, "Connections", "Manage official service accounts", "Connections", onNavigate)
             }
         }
         item {
@@ -230,6 +235,48 @@ private fun StudioPage(narrator: String, onNarrator: (String) -> Unit, music: St
         item { InfoCard("Automated edit plan", "Narration-led timeline • custom scene pacing • captions • restrained music • sound effects • final audio/video checks.") }
         item { InfoCard("Publishing gate", "Preview and quality approval required. Scheduling and YouTube upload are not connected yet.") }
         item { Button(onClick = { onNavigate("Chat") }, modifier = Modifier.fillMaxWidth()) { Icon(Icons.Filled.Chat, null); Spacer(Modifier.width(8.dp)); Text("Ask Studio Assistant") } }
+    }
+}
+
+@Composable
+private fun ConnectionsPage() {
+    val context = LocalContext.current
+    fun open(url: String) {
+        runCatching {
+            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        }
+    }
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        item { PageHeading("Connections", "Open official account pages. This build does not store passwords or claim a service is connected.") }
+        item { ConnectionCard("vidIQ", "Topics, keyword research, titles, descriptions and channel insights. Sign in to your vidIQ account; app-level API/OAuth access is not verified.", "Open vidIQ sign-in", "https://app.vidiq.com/login") { open("https://app.vidiq.com/login") } }
+        item { ConnectionCard("YouTube Studio", "Channel management, analytics and scheduling. A secure Google OAuth flow and YouTube API project are still required before in-app publishing.", "Open YouTube Studio", "https://studio.youtube.com") { open("https://studio.youtube.com") } }
+        item { ConnectionCard("AI research / chatbot", "A live assistant needs an authorized provider connection. No API key is requested or saved in this demo build.", "Explore Google AI Studio", "https://aistudio.google.com") { open("https://aistudio.google.com") } }
+        item { ConnectionCard("AI voice", "Narration generation needs a supported text-to-speech provider and its own authorization. A narrator preference alone does not generate audio.", "Explore ElevenLabs", "https://elevenlabs.io") { open("https://elevenlabs.io") } }
+        item { ConnectionCard("AI video & 3D", "Video generation services have account limits and may not offer a public app API. No generation provider is connected yet.", "Explore Hugging Face", "https://huggingface.co") { open("https://huggingface.co") } }
+        item { ConnectionCard("Licensed footage & images", "Use assets only when their licence permits your intended YouTube use. Check each asset's terms before downloading.", "Explore Pexels", "https://www.pexels.com") { open("https://www.pexels.com") } }
+        item { ConnectionCard("Music & sound effects", "Use YouTube Audio Library or properly licensed tracks. This page does not download or attach music automatically.", "Open YouTube Audio Library", "https://www.youtube.com/audiolibrary") { open("https://www.youtube.com/audiolibrary") } }
+        item {
+            Surface(color = Color(0xFF33291B), shape = RoundedCornerShape(14.dp)) {
+                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                    Text("Connection status: not verified", color = Color(0xFFFFD28A), fontWeight = FontWeight.Bold)
+                    Text("Opening a website is not the same as connecting it to this app. Real in-app linking requires each provider's supported OAuth/API method, app credentials and secure token storage. No hidden billing or automatic paid calls are enabled.", color = Color(0xFFE7D5B5), fontSize = 12.sp, lineHeight = 18.sp)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ConnectionCard(title: String, description: String, action: String, url: String, onOpen: () -> Unit) {
+    Surface(color = Panel, shape = RoundedCornerShape(15.dp), modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(title, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                Text("NOT LINKED", color = Color(0xFFFFC477), fontSize = 9.sp, fontWeight = FontWeight.Bold)
+            }
+            Text(description, color = Muted, fontSize = 12.sp, lineHeight = 17.sp)
+            TextButton(onClick = onOpen) { Text(action); Spacer(Modifier.width(5.dp)); Icon(Icons.Filled.OpenInNew, null, modifier = Modifier.size(15.dp)) }
+        }
     }
 }
 
