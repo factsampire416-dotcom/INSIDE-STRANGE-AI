@@ -1,1 +1,0 @@
-Temporary write-access verification. This file is created and removed as part of the permission test.
