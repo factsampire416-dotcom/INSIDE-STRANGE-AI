@@ -253,7 +253,6 @@ private fun ConnectionsPage() {
         item { ConnectionCard("AI research / chatbot", "A live assistant needs an authorized provider connection. No API key is requested or saved in this demo build.", "Explore Google AI Studio", "https://aistudio.google.com") { open("https://aistudio.google.com") } }
         item { ConnectionCard("AI voice", "Narration generation needs a supported text-to-speech provider and its own authorization. A narrator preference alone does not generate audio.", "Explore ElevenLabs", "https://elevenlabs.io") { open("https://elevenlabs.io") } }
         item { ConnectionCard("AI video & 3D", "Video generation services have account limits and may not offer a public app API. No generation provider is connected yet.", "Explore Hugging Face", "https://huggingface.co") { open("https://huggingface.co") } }
-        item { ConnectionCard("Licensed footage & images", "Use assets only when their licence permits your intended YouTube use. Check each asset's terms before downloading.", "Explore Pexels", "https://www.pexels.com") { open("https://www.pexels.com") } }
         item { ConnectionCard("Music & sound effects", "Use YouTube Audio Library or properly licensed tracks. This page does not download or attach music automatically.", "Open YouTube Audio Library", "https://www.youtube.com/audiolibrary") { open("https://www.youtube.com/audiolibrary") } }
         item {
             Surface(color = Color(0xFF33291B), shape = RoundedCornerShape(14.dp)) {
